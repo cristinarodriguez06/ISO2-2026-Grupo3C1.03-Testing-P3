@@ -1,0 +1,120 @@
+
+# ISO2-2026-Grupo3C1.03-Testing-P3
+
+## 1. Descripción del proyecto
+
+Aplicación desarrollada en Java para generar recomendaciones
+sobre el ciclo de riego de un invernadero en función de la
+humedad del suelo, la temperatura ambiente, la previsión
+meteorológica y la franja horaria.
+
+Asignatura: Ingeniería del Software II.
+Curso: 2026/2027.
+
+## 2. Organización del equipo
+
+### Pareja encargada de la implementación
+- Nombre y apellidos.
+- Nombre y apellidos.
+
+### Pareja encargada del trabajo teórico
+- Pendiente de completar.
+
+### Pareja encargada de las pruebas de laboratorio
+- Pendiente de completar.
+
+## 3. Estructura del proyecto
+
+### Paquete dominio
+
+- CondicionesAmbientales: almacena y valida los datos de entrada.
+- PrevisionLluvia: representa los estados de previsión meteorológica.
+- TipoRecomendacion: representa las posibles recomendaciones.
+- ControladorRiego: implementa las reglas de negocio.
+
+### Paquete presentacion
+
+- Main: permite comprobar manualmente el funcionamiento del programa.
+
+## 4. Decisiones de diseño
+
+- Se separa la lógica de negocio de la presentación para
+  reducir el acoplamiento y facilitar las pruebas unitarias.
+
+- Los datos ambientales se encapsulan en una clase con
+  atributos privados e inmutables.
+
+- Las validaciones de los datos ambientales se realizan
+  en el constructor.
+
+- La humedad debe encontrarse entre el 0 % y el 100 %.
+
+- La temperatura no puede ser inferior al cero absoluto.
+
+- La humedad y la temperatura deben ser valores finitos.
+
+- No se permiten valores nulos en la previsión de lluvia,
+  la hora ni el objeto de condiciones ambientales recibido
+  por el controlador.
+
+- Los datos incorrectos provocan una IllegalArgumentException.
+
+- Se utilizan enumerados para representar la previsión
+  de lluvia y las recomendaciones.
+
+- Se distinguen tres estados de previsión meteorológica:
+  sin lluvia, lluvia prevista en las próximas 24 horas
+  pero no inminente y lluvia inminente.
+
+- La franja de máxima insolación comienza a las 12:00
+  (inclusive) y termina a las 16:00 (exclusive).
+
+- El riego ligero incluye los valores de humedad
+  comprendidos entre el 20 % y el 40 %, ambos incluidos.
+
+- El drenaje de emergencia tiene la máxima prioridad.
+
+- La lluvia inminente con humedad inferior al 40 %
+  tiene prioridad sobre el riego crítico.
+
+- El riego crítico puede activarse durante la máxima
+  insolación aunque exista previsión de lluvia no inminente
+  o la temperatura sea igual o inferior a 25 grados.
+
+- El aplazamiento del riego solo se aplica cuando
+  corresponde realizar un riego ordinario.
+
+- Si no se cumple ninguna regla, la recomendación
+  será NO_REGAR.
+
+## 5. Tecnologías utilizadas
+
+- Java 21.
+- Maven.
+- Git.
+- GitHub.
+
+## 6. Compilación y ejecución
+
+Compilar el proyecto:
+
+    mvn compile
+
+Ejecutar el programa:
+
+    java -cp target/classes es.uclm.esi.iso2.presentacion.Main
+
+## 7. Comprobación del funcionamiento
+
+Se han realizado comprobaciones manuales de las seis
+recomendaciones posibles:
+
+- Riego intenso.
+- Riego ligero.
+- No regar.
+- Drenaje de emergencia.
+- Posponer riego.
+- Riego crítico.
+
+Las pruebas unitarias con JUnit y los informes de cobertura
+se realizarán en la correspondiente fase de laboratorio.
