@@ -14,8 +14,8 @@ Curso: 2026/2027.
 ## 2. Organización del equipo
 
 ### Pareja encargada de la implementación
-- Nombre y apellidos.
-- Nombre y apellidos.
+- Cristina Rodríguez Sánchez - Gil.
+- Ana Navamuel Hazas.
 
 ### Pareja encargada del trabajo teórico
 - Pendiente de completar.
