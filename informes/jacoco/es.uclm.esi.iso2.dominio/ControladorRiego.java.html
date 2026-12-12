@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ControladorRiego.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ISO2-2026-Grupo3C1.03-Testing-P3</a> &gt; <a href="index.source.html" class="el_package">es.uclm.esi.iso2.dominio</a> &gt; <span class="el_source">ControladorRiego.java</span></div><h1>ControladorRiego.java</h1><pre class="source lang-java linenums">package es.uclm.esi.iso2.dominio;
+
+import java.time.LocalTime;
+
+<span class="fc" id="L5">public class ControladorRiego {</span>
+
+    public TipoRecomendacion recomendarRiego(
+            CondicionesAmbientales datos) {
+
+<span class="fc bfc" id="L10" title="All 2 branches covered.">        if (datos == null) {</span>
+<span class="fc" id="L11">            throw new IllegalArgumentException(</span>
+                &quot;Las condiciones ambientales no pueden ser nulas&quot;);
+        }
+
+<span class="fc" id="L15">        double humedad = datos.getHumedad();</span>
+<span class="fc" id="L16">        double temperatura = datos.getTemperatura();</span>
+<span class="fc" id="L17">        PrevisionLluvia lluvia = datos.getPrevisionLluvia();</span>
+
+<span class="fc" id="L19">        boolean maximaInsolacion =</span>
+<span class="fc" id="L20">            esMaximaInsolacion(datos.getHora());</span>
+
+        // Drenaje de emergencia
+<span class="fc bfc" id="L23" title="All 4 branches covered.">        if (humedad &gt; 60 &amp;&amp; temperatura &lt; 5) {</span>
+<span class="fc" id="L24">            return TipoRecomendacion.DRENAJE_EMERGENCIA;</span>
+        }
+
+        // No regar por lluvia inminente
+<span class="fc bfc" id="L28" title="All 4 branches covered.">        if (humedad &lt; 40 &amp;&amp;</span>
+            lluvia == PrevisionLluvia.LLUVIA_INMINENTE) {
+
+<span class="fc" id="L31">            return TipoRecomendacion.NO_REGAR;</span>
+        }
+
+        // Riego crítico
+<span class="fc bfc" id="L35" title="All 4 branches covered.">        if (maximaInsolacion &amp;&amp; humedad &lt; 10) {</span>
+<span class="fc" id="L36">            return TipoRecomendacion.RIEGO_CRITICO;</span>
+        }
+
+        // Riego intenso
+<span class="fc bfc" id="L40" title="All 6 branches covered.">        if (humedad &lt; 20 &amp;&amp;</span>
+            temperatura &gt; 25 &amp;&amp;
+            lluvia == PrevisionLluvia.SIN_LLUVIA) {
+
+<span class="fc bfc" id="L44" title="All 2 branches covered.">            if (maximaInsolacion) {</span>
+<span class="fc" id="L45">                return TipoRecomendacion.POSPONER_RIEGO;</span>
+            }
+
+<span class="fc" id="L48">            return TipoRecomendacion.RIEGO_INTENSO;</span>
+        }
+
+        // Riego ligero
+<span class="fc bfc" id="L52" title="All 8 branches covered.">        if (humedad &gt;= 20 &amp;&amp;</span>
+            humedad &lt;= 40 &amp;&amp;
+            temperatura &gt; 25 &amp;&amp;
+            lluvia == PrevisionLluvia.SIN_LLUVIA) {
+
+<span class="fc bfc" id="L57" title="All 2 branches covered.">            if (maximaInsolacion) {</span>
+<span class="fc" id="L58">                return TipoRecomendacion.POSPONER_RIEGO;</span>
+            }
+
+<span class="fc" id="L61">            return TipoRecomendacion.RIEGO_LIGERO;</span>
+        }
+
+        // No se cumple ninguna regla
+<span class="fc" id="L65">        return TipoRecomendacion.NO_REGAR;</span>
+    }
+
+    public boolean esMaximaInsolacion(LocalTime hora) {
+
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        return !hora.isBefore(LocalTime.of(12, 0)) &amp;&amp;</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">                hora.isBefore(LocalTime.of(16, 0));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

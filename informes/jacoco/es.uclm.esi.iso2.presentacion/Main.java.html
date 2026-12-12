@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ISO2-2026-Grupo3C1.03-Testing-P3</a> &gt; <a href="index.source.html" class="el_package">es.uclm.esi.iso2.presentacion</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package es.uclm.esi.iso2.presentacion;
+
+import java.time.LocalTime;
+
+import es.uclm.esi.iso2.dominio.CondicionesAmbientales;
+import es.uclm.esi.iso2.dominio.ControladorRiego;
+import es.uclm.esi.iso2.dominio.PrevisionLluvia;
+
+<span class="nc" id="L9">public class Main {</span>
+
+    public static void main(String[] args) {
+
+<span class="fc" id="L13">        ControladorRiego controlador = new ControladorRiego();</span>
+
+        // Comprobación 1: Riego intenso
+<span class="fc" id="L16">        CondicionesAmbientales datos1 = new CondicionesAmbientales(</span>
+<span class="fc" id="L17">            15, 30, PrevisionLluvia.SIN_LLUVIA, LocalTime.of(10, 0)</span>
+        );
+
+        // Comprobación 2: Riego ligero
+<span class="fc" id="L21">        CondicionesAmbientales datos2 = new CondicionesAmbientales(</span>
+<span class="fc" id="L22">            30, 30, PrevisionLluvia.SIN_LLUVIA, LocalTime.of(10, 0)</span>
+        );
+
+        // Comprobación 3: No regar
+<span class="fc" id="L26">        CondicionesAmbientales datos3 = new CondicionesAmbientales(</span>
+<span class="fc" id="L27">            25, 30, PrevisionLluvia.LLUVIA_INMINENTE, LocalTime.of(10, 0)</span>
+        );
+
+        // Comprobación 4: Drenaje de emergencia
+<span class="fc" id="L31">        CondicionesAmbientales datos4 = new CondicionesAmbientales(</span>
+<span class="fc" id="L32">            75, 2, PrevisionLluvia.SIN_LLUVIA, LocalTime.of(10, 0)</span>
+        );
+
+        // Comprobación 5: Posponer riego
+<span class="fc" id="L36">        CondicionesAmbientales datos5 = new CondicionesAmbientales(</span>
+<span class="fc" id="L37">            15, 30, PrevisionLluvia.SIN_LLUVIA, LocalTime.of(14, 0)</span>
+        );
+
+        // Comprobación 6: Riego crítico
+<span class="fc" id="L41">        CondicionesAmbientales datos6 = new CondicionesAmbientales(</span>
+<span class="fc" id="L42">            5, 30, PrevisionLluvia.SIN_LLUVIA, LocalTime.of(14, 0)</span>
+        );
+
+<span class="fc" id="L45">        System.out.println(&quot;Comprobacion 1: &quot; + controlador.recomendarRiego(datos1));</span>
+<span class="fc" id="L46">        System.out.println(&quot;Comprobacion 2: &quot; + controlador.recomendarRiego(datos2));</span>
+<span class="fc" id="L47">        System.out.println(&quot;Comprobacion 3: &quot; + controlador.recomendarRiego(datos3));</span>
+<span class="fc" id="L48">        System.out.println(&quot;Comprobacion 4: &quot; + controlador.recomendarRiego(datos4));</span>
+<span class="fc" id="L49">        System.out.println(&quot;Comprobacion 5: &quot; + controlador.recomendarRiego(datos5));</span>
+<span class="fc" id="L50">        System.out.println(&quot;Comprobacion 6: &quot; + controlador.recomendarRiego(datos6));</span>
+<span class="fc" id="L51">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

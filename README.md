@@ -118,3 +118,23 @@ recomendaciones posibles:
 
 Las pruebas unitarias con JUnit y los informes de cobertura
 se realizarán en la correspondiente fase de laboratorio.
+
+## 8. Pruebas e informes de la fase 3
+
+Con JDK 21 y Maven, ejecutar desde la raíz del proyecto en PowerShell.
+
+    mvn clean test
+    mvn clean verify
+    mvn surefire-report:report-only
+
+El segundo comando vuelve a ejecutar las pruebas y genera JaCoCo.
+El tercero prepara el HTML a partir de los XML de Surefire.
+
+- Abrir `target/reports/surefire.html` para consultar los resultados.
+  Los XML y TXT están en `target/surefire-reports/`.
+- Abrir `target/site/jacoco/index.html` para explorar la cobertura.
+  La misma carpeta contiene `jacoco.xml` y `jacoco.csv`.
+
+El [informe de testing](INFORME_TESTING.md) incluye las tablas provisionales,
+el análisis MC/DC y una alternativa si OneDrive bloquea la limpieza de target.
+En [informes](informes/) se conserva la copia de la ejecución verificada.
