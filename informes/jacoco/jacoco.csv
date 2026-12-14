@@ -1,6 +1,0 @@
-GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
-ISO2-2026-Grupo3C1.03-Testing-P3,es.uclm.esi.iso2.presentacion,Main,3,107,0,0,1,20,1,1,1,1
-ISO2-2026-Grupo3C1.03-Testing-P3,es.uclm.esi.iso2.dominio,CondicionesAmbientales,0,79,0,14,0,22,0,12,0,5
-ISO2-2026-Grupo3C1.03-Testing-P3,es.uclm.esi.iso2.dominio,ControladorRiego,0,107,0,36,0,25,0,21,0,3
-ISO2-2026-Grupo3C1.03-Testing-P3,es.uclm.esi.iso2.dominio,TipoRecomendacion,0,39,0,0,0,7,0,1,0,1
-ISO2-2026-Grupo3C1.03-Testing-P3,es.uclm.esi.iso2.dominio,PrevisionLluvia,0,21,0,0,0,4,0,1,0,1
